@@ -39,7 +39,7 @@ Conventions used below:
 | `id` | `id` |
 | `name` | `name` |
 | `shortName` | `shortName` (empty → omit) |
-| `varietyRaw` ("Hybrid"/"Indica"/"Sativa" or empty) | `variety` lowercased (`hybrid`/`indica`/`sativa`). An empty string means Not specified and exports no `variety`; an absent `variety` imports as empty, never Hybrid. If a nonempty stored string (lowercased) is not one of the three, omit `variety` and preserve the raw string as `ext.pufftab.varietyRaw`; importers restore it verbatim |
+| `varietyRaw` ("Indica", "Indica-Dominant Hybrid", "Hybrid", "Sativa-Dominant Hybrid", "Sativa" or empty) | `variety`: `indica`, `indica-dominant`, `hybrid`, `sativa-dominant` or `sativa`. An empty string means Not specified and exports no `variety`; an absent `variety` imports as empty, never Hybrid. A stored string that is another spelling of one of these types (e.g. "Sativa Dominant") exports that type's value and keeps the text as `ext.pufftab.varietyRaw`; a stored string that is no known type omits `variety` and keeps only `ext.pufftab.varietyRaw`. Importers restore `ext.pufftab.varietyRaw` verbatim when present, otherwise the type's PuffTab name |
 | `thc`, `cbd` | `thc`, `cbd` |
 | `originalTHC`, `originalCBD` | `originalThc`, `originalCbd` |
 | `totalTerpenes` | `totalTerpenes` |

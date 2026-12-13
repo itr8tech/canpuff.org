@@ -1,6 +1,6 @@
 # CanPUFF: Cannabis Personal Use File Format — Core Specification
 
-**Version 1.0-rc (revised 2026-10-10)** — see §1.2 for scope, and the dated v1 revisions below for cannabinoids, purchase details and pre-rolls.
+**Version 1.0-rc (revised 2026-12-13)** — see §1.2 for scope, and the dated v1 revisions below for cannabinoids, purchase details, pre-rolls and plant types.
 **Media type:** `application/canpuff+json` · **Format identifier:** `canpuff`
 **License:** spec text and schemas CC0-1.0; OWFa 1.0 patent non-assert.
 
@@ -211,7 +211,7 @@ A purchased (or received) package of product.
 |---|---|---|
 | `name` | string | REQUIRED. Product name or the user’s name for this supply. It may coincide with the cultivar but does not have to. |
 | `shortName` | string | Nickname for quick entry / voice. |
-| `variety` | string | OPTIONAL retail category: `indica`, `sativa`, or `hybrid`. Displayed as **Type**. Absent means **Not specified**, never an assumed Hybrid. |
+| `variety` | string | OPTIONAL retail plant type: `indica`, `indica-dominant`, `hybrid`, `sativa-dominant` or `sativa`. Displayed as **Type**. Absent means **Not specified**, never an assumed Hybrid. |
 | `cannabinoids` | array | Named concentrations in mg/g, with separate optional as-sold and total readings; see the September 23 v1 revision below. |
 | `thc`, `cbd` | percent | Legacy current potency; used only when `cannabinoids` is absent. |
 | `originalThc`, `originalCbd` | percent | Legacy original snapshots; chemical basis is unspecified. |
@@ -236,6 +236,8 @@ A purchased (or received) package of product.
 | `notes` | string | In the Markdown form, this is the document body. |
 
 User interfaces SHOULD label `variety` as **Type** and offer **Not specified** for unknown values. Writers MUST omit `variety` when unspecified; neither an empty string nor `"unspecified"` is a valid serialized enum member. Readers MUST NOT substitute `hybrid` for an absent value. Existing explicit values remain unchanged. The data key remains `variety` for compatibility; the record discriminator `type: supply` has a different purpose and is unchanged.
+
+`indica-dominant` and `sativa-dominant` are hybrids that lean toward one side, as retailers and point-of-sale systems label them. User interfaces SHOULD list the types from indica to sativa (Indica, Indica-dominant, Hybrid, Sativa-dominant, Sativa) and MAY word the two as, for example, "Indica-Dominant Hybrid" or "Indica Dominant". Writers MUST write only the five values above. Readers MUST tolerate a `variety` they do not recognize, showing it as Not specified or as its text, and MUST preserve it on write-back unless the user chooses a Type; later revisions may add values. A reader that offers only Indica, Hybrid and Sativa SHOULD show `indica-dominant` and `sativa-dominant` as Hybrid, and MUST likewise preserve the stored value unless the user changes the Type.
 
 User interfaces SHOULD label `cultivar` as **Cultivar / strain**, keep it and **Lineage** optional alongside other product identity fields, and may use `Parent A × Parent B` as the lineage input hint. `name` is the primary product/supply identifier; consumers MUST NOT require users to repeat it as `cultivar`. These fields record supplied descriptions, not verified genetic identity. Neither parentage, retail category, nor cannabinoid concentrations should be inferred from a product or cultivar name.
 
@@ -456,3 +458,7 @@ Additive; record `version: 1` and manifest `specVersion: 1` are unchanged. Adds 
 ### October 10, 2026 v1 revision: scope, and edibles as a companion profile
 
 Core now states its scope (§1.2): inhaled cannabis, recorded by weight. The same October 8 revision had also defined count-based fields for edibles in this document (supply `unit`, `quantity`, `quantityStart` and `category: edible`; cannabinoid `mgPerUnit`; consumption `serving`; method `defaultServing`, with their math in what was §4.1.3). Those moved, with their wire format unchanged, to the [CanPUFF Edibles profile](canpuff-edibles-v1.md), and §9.3 describes companion profiles. Nothing was removed from any vault: a vault written against the October 8 text is valid under Core plus the profile, and means what it meant. A Core-only application ignores the fields, preserves them, and sees an edible dose as an event with no amount.
+
+### December 13, 2026 v1 addition: indica-dominant and sativa-dominant types
+
+Additive; record `version: 1` and manifest `specVersion: 1` are unchanged. Adds `indica-dominant` and `sativa-dominant` to supply `variety` (§5.1): the plant types that provincial cannabis retailers and point-of-sale systems use beside indica, hybrid and sativa. Vaults written before this revision remain valid and mean exactly what they did. Readers now tolerate and preserve `variety` values they do not recognize, so later additions are safe. A reader written before this revision may show the two new values as Not specified, or a strict validator may reject them.

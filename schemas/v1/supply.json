@@ -33,10 +33,12 @@
     "variety": {
       "enum": [
         "indica",
-        "sativa",
-        "hybrid"
+        "indica-dominant",
+        "hybrid",
+        "sativa-dominant",
+        "sativa"
       ],
-      "description": "Optional retail Type: indica, sativa, or hybrid. Absent means Not specified; never default an absent value to hybrid. The wire key remains variety, separate from the record discriminator type."
+      "description": "Optional retail Type: indica, indica-dominant, hybrid, sativa-dominant or sativa. Absent means Not specified; never default an absent value to hybrid. Readers MUST tolerate and preserve a value they do not recognize; a reader that offers only indica, hybrid and sativa shows the two dominant types as hybrid. The wire key remains variety, separate from the record discriminator type."
     },
     "thc": {
       "$ref": "#/$defs/percent"

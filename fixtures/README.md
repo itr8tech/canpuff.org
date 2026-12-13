@@ -41,6 +41,8 @@ python3 run-fixtures.py --update        # maintainers: rewrite expected.json aft
 | `valid/extensions` | `ext` blocks, dotted extension journal types, unrecognized journal types, unknown `catalog/` directories, the `apps/` area, and unknown top-level directories are all tolerated. | §9, §3, §5 |
 | `valid/attachments` | Content-addressed storage resolves; an unreferenced attachment is a GC candidate, not an error. | §7 |
 | `valid/prerolls` | A mass-based pre-roll with `unitGrams` and an ordinary `amount`; a supply whose `category` is a value Core does not define (tolerated and preserved); a method with `categories`. | §5.1.1 |
+| `valid/plant-types` | The two dominant hybrid types, `indica-dominant` and `sativa-dominant`, are `variety` values. | §5.1 |
+| `invalid/plant-type-label` | A display label ("Indica Dominant") is not a `variety` value; writers write the wire value `indica-dominant`. | §5.1 |
 | `invalid/missing-manifest` | No `manifest.json` — not a CanPUFF vault; readers must refuse rather than guess. | §3.1 |
 | `invalid/bad-manifest` | A manifest whose `format` is not `"canpuff"` is refused. | §3.1 |
 | `invalid/schema-violations` | One violation per record: missing `name`, `cost` without `currency`, missing `at`, `rating` out of range, malformed uuid. | §2, §4.1, §5.1 |
