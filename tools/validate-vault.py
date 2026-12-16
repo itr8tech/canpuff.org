@@ -2,7 +2,7 @@
 """CanPUFF v1 plain-vault validator.
 
 Usage:  validate-vault.py [--core-only] <vault>
-        <vault> is a plain-vault directory, or a zipped vault (.canpuff.zip,
+        <vault> is a plain-vault directory, or a zipped vault (.canpuff or .canpuff.zip,
         Core §8 — the manifest at the archive root, or inside a sole
         top-level directory).
         --core-only  check Core alone, as an application that implements no
@@ -390,7 +390,7 @@ def vault_root(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("vault", help="plain-vault directory or .canpuff.zip")
+    parser.add_argument("vault", help="plain-vault directory, .canpuff or .canpuff.zip")
     parser.add_argument("--core-only", action="store_true",
                         help="skip companion-profile checks (what a Core-only application would accept)")
     args = parser.parse_args()

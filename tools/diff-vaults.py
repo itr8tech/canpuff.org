@@ -4,7 +4,7 @@
 Usage:  diff-vaults.py <vaultA> <vaultB> [--json] [--verify-hashes]
 
         Each vault is a plain-vault directory or a zipped vault
-        (.canpuff.zip, Core §8). Conventionally A is the "before" side of
+        (.canpuff or .canpuff.zip, Core §8). Conventionally A is the "before" side of
         a round trip (e.g. an iOS export) and B the "after" (e.g. a web
         app's re-export of the same data).
 

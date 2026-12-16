@@ -365,9 +365,9 @@ Binary files (photos, and in future perhaps lab-result PDFs) are stored **conten
 
 ## 8. Vault interchange (export/import)
 
-A vault exported as a single file is a **ZIP archive** of the plain-vault directory (STORE or DEFLATE; Zip64 permitted; the manifest MUST be present). Conventional filename: `<name>.canpuff.zip`. Archive entries MUST be rooted at the vault directory itself (`manifest.json` a top-level entry); importers SHOULD additionally accept an archive whose sole top-level entry is a directory containing the vault.
+A vault exported as a single file is a **ZIP archive** of the plain-vault directory (STORE or DEFLATE; Zip64 permitted; the manifest MUST be present). Conventional filename: `<name>.canpuff.zip`. An archive MAY instead be named `<name>.canpuff`: the bytes are the same, and the single extension lets an operating system that picks an application by a file's last extension (iOS sees any `.zip` as just a ZIP) hand the file to a CanPUFF application. Readers MUST accept either name. Archive entries MUST be rooted at the vault directory itself (`manifest.json` a top-level entry); importers SHOULD additionally accept an archive whose sole top-level entry is a directory containing the vault.
 
-**Share exports:** a partial export (e.g. sharing one supply card) MUST NOT reuse the source vault's `vaultId` — writers MUST mint a fresh random `vaultId` per share export, so shares cannot be correlated to each other or to the source vault.
+**Share exports:** a partial export (e.g. sharing one supply card) MUST NOT reuse the source vault's `vaultId` — writers MUST mint a fresh random `vaultId` per share export, so shares cannot be correlated to each other or to the source vault. A share export holds catalog records and the attachments they reference, never journal data (§1.1). A photo in a share export MUST NOT carry location metadata, whatever the writer's own backup setting: writers re-encode it or strip its EXIF GPS data (§7). A share export of one supply, as a `.canpuff` file, is how an application sends a supply with its photo, which a link or QR payload (§6.3) has no room for.
 
 Import semantics are **merge by `id`**:
 
@@ -427,6 +427,7 @@ A **companion profile** is a separate, versioned document for a use that Core do
 
 - `application/canpuff+json` — a single CanPUFF object or an array of them.
 - `.canpuff.zip` — a zipped plain vault (§8).
+- `.canpuff` — the same archive under a single extension (§8), with media type `application/canpuff+zip`. On Apple platforms its Uniform Type Identifier is `org.canpuff.vault`, conforming to `public.data` and `public.content`; applications that declare the type SHOULD use this identifier, so every CanPUFF application recognizes the same files.
 - Schema URLs: `https://canpuff.org/schemas/v1/<type>.json` (canpuff.org is the spec's canonical home).
 - JSON-LD: a future informative `@context` document will map CanPUFF field names to IRIs to permit ActivityStreams-style projections; nothing in this spec requires JSON-LD processing.
 
@@ -462,3 +463,7 @@ Core now states its scope (§1.2): inhaled cannabis, recorded by weight. The sam
 ### December 13, 2026 v1 addition: indica-dominant and sativa-dominant types
 
 Additive; record `version: 1` and manifest `specVersion: 1` are unchanged. Adds `indica-dominant` and `sativa-dominant` to supply `variety` (§5.1): the plant types that provincial cannabis retailers and point-of-sale systems use beside indica, hybrid and sativa. Vaults written before this revision remain valid and mean exactly what they did. Readers now tolerate and preserve `variety` values they do not recognize, so later additions are safe. A reader written before this revision may show the two new values as Not specified, or a strict validator may reject them.
+
+### December 15, 2026 v1 addition: the `.canpuff` extension
+
+Additive; record `version: 1` and manifest `specVersion: 1` are unchanged, and so is the archive. A vault archive may now be named `.canpuff` as well as `.canpuff.zip` (§8), with media type `application/canpuff+zip` and the Apple type identifier `org.canpuff.vault` (§12), so a phone can open a shared supply in a CanPUFF application. Share exports now MUST NOT carry location metadata in photos (§8). A reader written before this revision reads a `.canpuff` file it is given, but an operating system won't offer it one.

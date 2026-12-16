@@ -21,7 +21,7 @@ It is a format for *people*, not businesses. Seed-to-sale systems, dispensary po
 | [`schemas/`](schemas/) | 1.0-rc | JSON Schema (2020-12) for every object type. The schemas are normative for the JSON form. A companion profile publishes overlay schemas beside them (`schemas/edibles/v1/`). |
 | [`examples/`](examples/) | 1.0-rc | A complete example plain vault, plus standalone JSON objects that validate against the schemas. |
 | [`fixtures/`](fixtures/) | 1.0-rc | **Conformance fixtures**: edge-heavy valid vaults and deliberately broken ones, each with the reference validator's expected verdict, plus a runner. What makes a third-party implementation testable. |
-| [`tools/`](tools/) | 1.0-rc | **Reference tooling**, standalone Python: `validate-vault.py` (conformance) and `diff-vaults.py` (semantic equivalence of two vaults — round-trip verification). Both accept a vault directory or a `.canpuff.zip`. |
+| [`tools/`](tools/) | 1.0-rc | **Reference tooling**, standalone Python: `validate-vault.py` (conformance) and `diff-vaults.py` (semantic equivalence of two vaults — round-trip verification). Both accept a vault directory, a `.canpuff` or a `.canpuff.zip`. |
 
 ## Design principles
 
